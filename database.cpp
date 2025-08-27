@@ -1,14 +1,19 @@
 #include "database.h"
-#include <QSqlDatabase>
 #include <QSqlError>
+#include <QSqlDatabase>
 
 Database& Database::instance() {
-  static Database inst;
-  return inst;
+    static Database inst;
+    return inst;
 }
 
-QString Database::lastError() const { return m_lastError; }
-QSqlDatabase& Database::db() { return m_db; }
+QSqlDatabase& Database::db() {
+    return m_db;
+}
+
+QString Database::lastError() const {
+    return m_lastError;
+}
 
 bool Database::open(const QString& service,
                     const QString& user,
@@ -16,41 +21,36 @@ bool Database::open(const QString& service,
                     const QString& host,
                     int port)
 {
-  m_lastError.clear();
+    m_lastError.clear();
 
-  // 1) Essayer QOCI (si présent et utilisable)
-  if (QSqlDatabase::isDriverAvailable("QOCI")) {
-    m_db = QSqlDatabase::addDatabase("QOCI");
-    m_db.setHostName(host);
-    m_db.setPort(port);
-    m_db.setDatabaseName(service);         // 11g XE => "XE"
-    m_db.setUserName(user);
-    m_db.setPassword(pass);
-    if (m_db.open()) return true;
-    m_lastError = m_db.lastError().text();
-  }
+    // Nettoyer une éventuelle ancienne connexion
+    if (QSqlDatabase::contains("oracle"))
+        QSqlDatabase::removeDatabase("oracle");
 
-  // 2) Fallback : QODBC (marche très bien avec Qt MinGW)
-  if (QSqlDatabase::isDriverAvailable("QODBC")) {
-    // a) si tu as créé un DSN système nommé "XE"
-    m_db = QSqlDatabase::addDatabase("QODBC");
-    m_db.setDatabaseName("XE");            // DSN
-    m_db.setUserName(user);
-    m_db.setPassword(pass);
-    if (m_db.open()) return true;
+    // Connexion via ODBC DSN (recommandé sous MinGW)
+    if (QSqlDatabase::isDriverAvailable("QODBC")) {
+        m_db = QSqlDatabase::addDatabase("QODBC", "oracle");
+        m_db.setDatabaseName("GestionServices");   // 🔑 DSN créé dans ODBC 64-bit
+        m_db.setUserName(user);
+        m_db.setPassword(pass);
+        if (m_db.open())
+            return true;
+        m_lastError = m_db.lastError().text();
+    }
 
-    // b) DSN-less (pas besoin de créer de DSN)
-    m_db = QSqlDatabase(); // reset l'instance précédente
-    m_db = QSqlDatabase::addDatabase("QODBC");
-    m_db.setDatabaseName(
-      QStringLiteral("Driver={Oracle in XEClient};Dbq=%1;Uid=%2;Pwd=%3;")
-      .arg(service, user, pass));
-    if (m_db.open()) return true;
+    // Si jamais on voulait fallback en DSN-less :
+    /*
+    if (QSqlDatabase::isDriverAvailable("QODBC")) {
+        m_db = QSqlDatabase::addDatabase("QODBC", "oracle");
+        m_db.setDatabaseName(
+            "Driver={Oracle in XE};DBQ=localhost:1521/XE;Uid=" + user + ";Pwd=" + pass + ";");
+        if (m_db.open())
+            return true;
+        m_lastError = m_db.lastError().text();
+    }
+    */
 
-    m_lastError = m_db.lastError().text();
-  }
-
-  if (m_lastError.isEmpty())
-    m_lastError = "Aucun driver SQL disponible (QOCI/QODBC).";
-  return false;
+    if (m_lastError.isEmpty())
+        m_lastError = "Impossible d'ouvrir la base Oracle via ODBC (DSN GestionServices).";
+    return false;
 }

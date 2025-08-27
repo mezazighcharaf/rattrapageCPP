@@ -6,25 +6,25 @@
 
 class Database {
 public:
-  static Database& instance();
+    static Database& instance();
 
-  // host/port utiles pour QOCI; pour QODBC, seul service/user/pass servent
-  bool open(const QString& service,
-            const QString& user,
-            const QString& pass,
-            const QString& host = "localhost",
-            int port = 1521);
+    // Ouvre la connexion : par défaut DSN = GestionServices (Oracle XE)
+    bool open(const QString& service,
+              const QString& user,
+              const QString& pass,
+              const QString& host = "localhost",
+              int port = 1521);
 
-  QSqlDatabase& db();
-  QString lastError() const;
+    QSqlDatabase& db();
+    QString lastError() const;
 
 private:
-  Database() = default;
-  Database(const Database&) = delete;
-  Database& operator=(const Database&) = delete;
+    Database() = default;
+    Database(const Database&) = delete;
+    Database& operator=(const Database&) = delete;
 
-  QSqlDatabase m_db;
-  QString m_lastError;
+    QSqlDatabase m_db;
+    QString m_lastError;
 };
 
 #endif // DATABASE_H
