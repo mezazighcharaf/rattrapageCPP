@@ -2,143 +2,989 @@
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
   <property name="windowTitle">
-   <string>Gestion Commandes - Rattrapage</string>
+   <string>Gestion Services - Dashboard et Modules</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QVBoxLayout" name="verticalLayout">
+   <layout class="QVBoxLayout" name="verticalLayout_main">
     <item>
      <widget class="QTabWidget" name="tabWidget">
+      <property name="styleSheet">
+       <string notr="true">/* ==========================================================
+   Tech SaaS Minimal UI — Inspired by Linear, Notion, Vercel
+   Palette: Primary #6366F1 | Success #22C55E | Warning #F59E0B | Danger #EF4444
+            Background #FAFAFA | Card #FFFFFF | Border #E5E7EB | Text #111827
+   Compact, breathable, professional
+   ========================================================== */
+
+/* ===== Clean Foundation ===== */
+QMainWindow, QWidget {
+  background: #FAFAFA;
+  color: #111827;
+  font-family: &quot;Inter&quot;, &quot;SF Pro Display&quot;, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+QStatusBar {
+  background: #FFFFFF;
+  color: #6B7280;
+  border-top: 1px solid #E5E7EB;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ===== Minimal Tabs ===== */
+QTabWidget::pane {
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  background: #FFFFFF;
+  margin-top: 2px;
+}
+
+QTabBar::tab {
+  background: transparent;
+  color: #6B7280;
+  border: none;
+  padding: 8px 16px;
+  margin: 0 1px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 13px;
+  min-width: 80px;
+}
+
+QTabBar::tab:selected {
+  background: #6366F1;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+QTabBar::tab:hover:!selected {
+  background: #F3F4F6;
+  color: #374151;
+}
+
+/* ===== Refined Buttons ===== */
+QPushButton {
+  background: #FFFFFF;
+  color: #374151;
+  border: 1px solid #D1D5DB;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 500;
+  font-size: 13px;
+  min-height: 20px;
+}
+
+QPushButton:hover {
+  background: #F9FAFB;
+  border-color: #9CA3AF;
+}
+
+QPushButton:pressed {
+  background: #F3F4F6;
+  border-color: #6B7280;
+}
+
+QPushButton:disabled {
+  background: #F9FAFB;
+  color: #9CA3AF;
+  border-color: #E5E7EB;
+}
+
+/* ===== Semantic Actions ===== */
+QPushButton[objectName*=&quot;ajouter&quot;] {
+  background: #22C55E;
+  color: #FFFFFF;
+  border: 1px solid #22C55E;
+}
+
+QPushButton[objectName*=&quot;ajouter&quot;]:hover {
+  background: #16A34A;
+  border-color: #16A34A;
+}
+
+QPushButton[objectName*=&quot;supprimer&quot;] {
+  background: #EF4444;
+  color: #FFFFFF;
+  border: 1px solid #EF4444;
+}
+
+QPushButton[objectName*=&quot;supprimer&quot;]:hover {
+  background: #DC2626;
+  border-color: #DC2626;
+}
+
+QPushButton[objectName*=&quot;export&quot;] {
+  background: #6366F1;
+  color: #FFFFFF;
+  border: 1px solid #6366F1;
+}
+
+QPushButton[objectName*=&quot;export&quot;]:hover {
+  background: #4F46E5;
+  border-color: #4F46E5;
+}
+
+QPushButton[objectName*=&quot;modifier&quot;] {
+  background: #F59E0B;
+  color: #FFFFFF;
+  border: 1px solid #F59E0B;
+}
+
+QPushButton[objectName*=&quot;modifier&quot;]:hover {
+  background: #D97706;
+  border-color: #D97706;
+}
+
+/* ===== Clean Inputs ===== */
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateEdit,
+QTextEdit, QPlainTextEdit {
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #111827;
+  font-size: 13px;
+  min-height: 16px;
+}
+
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, 
+QDateEdit:focus, QTextEdit:focus, QPlainTextEdit:focus {
+  border: 2px solid #6366F1;
+  outline: none;
+}
+
+QLineEdit::placeholder {
+  color: #9CA3AF;
+}
+
+/* ===== Dropdown Styling ===== */
+QComboBox::drop-down {
+  border: none;
+  background: transparent;
+  width: 20px;
+}
+
+QComboBox::down-arrow {
+  image: none;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #6B7280;
+  margin-top: 2px;
+}
+
+QComboBox QAbstractItemView {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  selection-background-color: #F3F4F6;
+  selection-color: #111827;
+  padding: 4px;
+  outline: none;
+}
+
+/* ===== Data Tables ===== */
+QTableView {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  gridline-color: #F3F4F6;
+  selection-background-color: #EEF2FF;
+  selection-color: #111827;
+  alternate-background-color: #FAFAFA;
+  font-size: 13px;
+}
+
+QHeaderView::section {
+  background: #F9FAFB;
+  color: #374151;
+  padding: 10px 12px;
+  border: none;
+  border-bottom: 1px solid #E5E7EB;
+  border-right: 1px solid #F3F4F6;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+QHeaderView::section:first {
+  border-top-left-radius: 8px;
+}
+
+QHeaderView::section:last {
+  border-top-right-radius: 8px;
+  border-right: none;
+}
+
+QTableView::item {
+  padding: 8px 12px;
+  border: none;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+QTableView::item:hover {
+  background: #F9FAFB;
+}
+
+QTableView::item:selected {
+  background: #EEF2FF;
+  color: #111827;
+}
+
+/* ===== Form Cards ===== */
+QGroupBox {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  margin-top: 8px;
+  padding-top: 16px;
+  font-weight: 500;
+}
+
+QGroupBox::title {
+  subcontrol-origin: margin;
+  left: 12px;
+  padding: 2px 8px;
+  background: #FFFFFF;
+  color: #6366F1;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ===== Compact Progress ===== */
+QProgressBar {
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  border-radius: 4px;
+  text-align: center;
+  height: 8px;
+  color: #374151;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+QProgressBar::chunk {
+  background: #6366F1;
+  border-radius: 4px;
+}
+
+/* ===== Digital Display ===== */
+QLCDNumber {
+  background: #F9FAFB;
+  color: #6366F1;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  font-family: &quot;SF Mono&quot;, &quot;Monaco&quot;, &quot;Consolas&quot;, monospace;
+}
+
+/* ===== Checkboxes ===== */
+QCheckBox, QRadioButton {
+  color: #374151;
+  spacing: 6px;
+  font-size: 13px;
+}
+
+QCheckBox::indicator, QRadioButton::indicator {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #D1D5DB;
+  border-radius: 3px;
+  background: #FFFFFF;
+}
+
+QCheckBox::indicator:checked {
+  background: #6366F1;
+  border: 2px solid #6366F1;
+  image: none;
+}
+
+QRadioButton::indicator {
+  border-radius: 8px;
+}
+
+QRadioButton::indicator:checked {
+  background: #6366F1;
+  border: 2px solid #6366F1;
+}
+
+/* ===== Subtle Scrollbars ===== */
+QScrollBar:vertical, QScrollBar:horizontal {
+  background: #F9FAFB;
+  border: none;
+  border-radius: 4px;
+}
+
+QScrollBar:vertical {
+  width: 8px;
+  margin: 0;
+}
+
+QScrollBar:horizontal {
+  height: 8px;
+  margin: 0;
+}
+
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+  background: #D1D5DB;
+  border-radius: 4px;
+  min-height: 20px;
+  min-width: 20px;
+}
+
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
+  background: #9CA3AF;
+}
+
+QScrollBar::add-line, QScrollBar::sub-line {
+  border: none;
+  background: none;
+  height: 0;
+  width: 0;
+}
+
+/* ===== Context Menus ===== */
+QMenu {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+QMenu::item {
+  background: transparent;
+  color: #374151;
+  padding: 6px 12px;
+  border-radius: 4px;
+  margin: 1px;
+  font-size: 13px;
+}
+
+QMenu::item:selected {
+  background: #F3F4F6;
+  color: #111827;
+}
+
+QMenu::separator {
+  height: 1px;
+  background: #E5E7EB;
+  margin: 4px 8px;
+}
+
+/* ===== Tooltips ===== */
+QToolTip {
+  background: #111827;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+/* ===== Dashboard Metrics (Compact) ===== */
+QLabel[objectName*=&quot;KpiTitle&quot;] {
+  color: #6B7280;
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+QLabel[objectName*=&quot;KpiValue&quot;] {
+  color: #111827;
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 4px;
+}</string>
+      </property>
+      <property name="tabPosition">
+       <enum>QTabWidget::North</enum>
+      </property>
       <property name="currentIndex">
        <number>0</number>
       </property>
-
-      <!-- Onglet LIVREURS -->
+      <property name="movable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="tabDashboard">
+       <attribute name="title">
+        <string>Dashboard</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="vboxDashboard">
+        <item>
+         <widget class="QLabel" name="labelKpiCAReelValue">
+          <property name="text">
+           <string>0 DA</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelKpiCAProjValue">
+          <property name="text">
+           <string>0 DA</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelKpiRetardsValue">
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLCDNumber" name="lcdTotalCommandes">
+          <property name="digitCount">
+           <number>6</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLCDNumber" name="lcdChiffreAffaires">
+          <property name="digitCount">
+           <number>8</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QProgressBar" name="progressBarLivrees">
+          <property name="value">
+           <number>0</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelLivreursActifs">
+          <property name="text">
+           <string>Livreurs Actifs: 0</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelClientsTotal">
+          <property name="text">
+           <string>Clients: 0</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDerniereMAJ">
+          <property name="text">
+           <string>Derniere MAJ: --:--</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
       <widget class="QWidget" name="tabLivreurs">
        <attribute name="title">
         <string>Livreurs</string>
        </attribute>
-       <layout class="QVBoxLayout" name="verticalLayoutLivreurs">
+       <layout class="QVBoxLayout" name="vboxLivreurs">
         <item>
-         <layout class="QGridLayout" name="gridLivreurs">
-          <item row="0" column="0"><widget class="QLabel" name="labelNomLiv"><property name="text"><string>Nom</string></property></widget></item>
-          <item row="0" column="1"><widget class="QLineEdit" name="lineEdit_nomLivreur"/></item>
-
-          <item row="1" column="0"><widget class="QLabel" name="labelTelLiv"><property name="text"><string>Téléphone</string></property></widget></item>
-          <item row="1" column="1"><widget class="QLineEdit" name="lineEdit_telLivreur"/></item>
-
-          <item row="2" column="0"><widget class="QLabel" name="labelEmailLiv"><property name="text"><string>Email</string></property></widget></item>
-          <item row="2" column="1"><widget class="QLineEdit" name="lineEdit_emailLivreur"/></item>
-
-          <item row="3" column="0"><widget class="QLabel" name="labelType"><property name="text"><string>Type de contrat</string></property></widget></item>
-          <item row="3" column="1">
-           <widget class="QComboBox" name="comboBox_typeContrat">
-            <item><property name="text"><string>CDI</string></property></item>
-            <item><property name="text"><string>CDD</string></property></item>
-            <item><property name="text"><string>Freelance</string></property></item>
+         <widget class="QGroupBox" name="groupLivreurForm">
+          <property name="title">
+           <string>Formulaire Livreur</string>
+          </property>
+          <layout class="QFormLayout" name="formLivreur">
+           <item row="0" column="0">
+            <widget class="QLabel" name="labelNomLivreur">
+             <property name="text">
+              <string>Nom:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="lineEdit_nomLivreur"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="labelTelLivreur">
+             <property name="text">
+              <string>Telephone:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="lineEdit_telLivreur"/>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="labelEmailLivreur">
+             <property name="text">
+              <string>Email:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLineEdit" name="lineEdit_emailLivreur"/>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="labelTypeContrat">
+             <property name="text">
+              <string>Type Contrat:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QComboBox" name="comboBox_typeContrat">
+             <item>
+              <property name="text">
+               <string>CDI</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>CDD</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Freelance</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="4" column="0">
+            <widget class="QLabel" name="labelActif">
+             <property name="text">
+              <string>Actif:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QCheckBox" name="checkBox_actif">
+             <property name="checked">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="hboxLivreursToolbar">
+          <item>
+           <widget class="QLineEdit" name="lineEdit_searchLivreurs">
+            <property name="placeholderText">
+             <string>Rechercher un livreur</string>
+            </property>
            </widget>
           </item>
-
-          <item row="4" column="0"><widget class="QLabel" name="labelActif"><property name="text"><string>Actif</string></property></widget></item>
-          <item row="4" column="1"><widget class="QCheckBox" name="checkBox_actif"><property name="checked"><bool>true</bool></property></widget></item>
-
-          <item row="5" column="0">
+          <item>
            <widget class="QPushButton" name="pushButton_ajouterLivreur">
-            <property name="text"><string>Ajouter</string></property>
+            <property name="text">
+             <string>Ajouter</string>
+            </property>
            </widget>
           </item>
-          <item row="5" column="1">
-           <widget class="QPushButton" name="pushButton_supprimerLivreur">
-            <property name="text"><string>Supprimer</string></property>
-           </widget>
-          </item>
-          <item row="5" column="2">
+          <item>
            <widget class="QPushButton" name="pushButton_modifierLivreur">
-            <property name="text"><string>Modifier</string></property>
+            <property name="text">
+             <string>Modifier</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_supprimerLivreur">
+            <property name="text">
+             <string>Supprimer</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_resetLivreur">
+            <property name="text">
+             <string>Reset</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_exportLivreurs">
+            <property name="text">
+             <string>Exporter</string>
+            </property>
            </widget>
           </item>
          </layout>
         </item>
         <item>
-         <widget class="QTableView" name="tableViewLivreurs"/>
+         <widget class="QTableView" name="tableViewLivreurs">
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SingleSelection</enum>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="sortingEnabled">
+           <bool>true</bool>
+          </property>
+         </widget>
         </item>
        </layout>
       </widget>
-
-      <!-- Onglet COMMANDES -->
       <widget class="QWidget" name="tabCommandes">
        <attribute name="title">
         <string>Commandes</string>
        </attribute>
-       <layout class="QVBoxLayout" name="verticalLayoutCommandes">
+       <layout class="QVBoxLayout" name="vboxCommandes">
         <item>
-         <layout class="QGridLayout" name="gridCommandes">
-
-          <item row="0" column="0"><widget class="QLabel" name="labelDLS"><property name="text"><string>Date liv. souhaitée</string></property></widget></item>
-          <item row="0" column="1"><widget class="QDateEdit" name="dateEdit_dls"><property name="calendarPopup"><bool>true</bool></property></widget></item>
-          <item row="0" column="2"><widget class="QCheckBox" name="checkBox_dls_null"><property name="text"><string>Sans date</string></property></widget></item>
-
-          <item row="1" column="0"><widget class="QLabel" name="labelStatut"><property name="text"><string>Statut</string></property></widget></item>
-          <item row="1" column="1">
-           <widget class="QComboBox" name="comboBox_statut">
-            <item><property name="text"><string>EN_ATTENTE</string></property></item>
-            <item><property name="text"><string>EN_COURS</string></property></item>
-            <item><property name="text"><string>LIVREE</string></property></item>
-            <item><property name="text"><string>ANNULEE</string></property></item>
+         <widget class="QGroupBox" name="groupCommandeForm">
+          <property name="title">
+           <string>Formulaire Commande</string>
+          </property>
+          <layout class="QFormLayout" name="formCommande">
+           <item row="0" column="0">
+            <widget class="QLabel" name="labelAdresseCmd">
+             <property name="text">
+              <string>Adresse:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="lineEdit_adresseCmd"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="labelMontant">
+             <property name="text">
+              <string>Montant:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QDoubleSpinBox" name="doubleSpinBox_montant">
+             <property name="suffix">
+              <string> DA</string>
+             </property>
+             <property name="maximum">
+              <double>999999.989999999990687</double>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="labelStatut">
+             <property name="text">
+              <string>Statut:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QComboBox" name="comboBox_statut">
+             <item>
+              <property name="text">
+               <string>EN_ATTENTE</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>EN_COURS</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>LIVREE</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>ANNULEE</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="labelDateLivraison">
+             <property name="text">
+              <string>Date Livraison:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <layout class="QHBoxLayout" name="hboxDateLivraison">
+             <item>
+              <widget class="QDateEdit" name="dateEdit_dls"/>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="checkBox_dls_null">
+               <property name="text">
+                <string>NULL</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="4" column="0">
+            <widget class="QLabel" name="labelClient">
+             <property name="text">
+              <string>Client:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QComboBox" name="comboBox_client"/>
+           </item>
+           <item row="5" column="0">
+            <widget class="QLabel" name="labelLivreur">
+             <property name="text">
+              <string>Livreur:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="1">
+            <layout class="QHBoxLayout" name="hboxLivreur">
+             <item>
+              <widget class="QComboBox" name="comboBox_livreur"/>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="checkBox_idLivreur_null">
+               <property name="text">
+                <string>NULL</string>
+               </property>
+               <property name="checked">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="6" column="0">
+            <widget class="QLabel" name="labelCommentaires">
+             <property name="text">
+              <string>Commentaires:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="1">
+            <widget class="QLineEdit" name="lineEdit_commentaires"/>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="hboxCommandesToolbar">
+          <item>
+           <widget class="QLineEdit" name="lineEdit_searchCommandes">
+            <property name="placeholderText">
+             <string>Rechercher une commande</string>
+            </property>
            </widget>
           </item>
-
-          <item row="2" column="0"><widget class="QLabel" name="labelMontant"><property name="text"><string>Montant</string></property></widget></item>
-          <item row="2" column="1">
-           <widget class="QDoubleSpinBox" name="doubleSpinBox_montant">
-            <property name="decimals"><number>2</number></property>
-            <property name="minimum"><double>0.00</double></property>
-            <property name="maximum"><double>1000000000.00</double></property>
-           </widget>
-          </item>
-
-          <item row="3" column="0"><widget class="QLabel" name="labelAdresse"><property name="text"><string>Adresse</string></property></widget></item>
-          <item row="3" column="1" colspan="2"><widget class="QLineEdit" name="lineEdit_adresseCmd"/></item>
-
-          <item row="4" column="0"><widget class="QLabel" name="labelCom"><property name="text"><string>Commentaires</string></property></widget></item>
-          <item row="4" column="1" colspan="2"><widget class="QLineEdit" name="lineEdit_commentaires"/></item>
-
-          <item row="5" column="0"><widget class="QLabel" name="labelIdClient"><property name="text"><string>ID Client</string></property></widget></item>
-          <item row="5" column="1"><widget class="QSpinBox" name="spinBox_idClient"><property name="minimum"><number>1</number></property></widget></item>
-
-          <item row="6" column="0"><widget class="QLabel" name="labelIdLivreur"><property name="text"><string>ID Livreur (optionnel)</string></property></widget></item>
-          <item row="6" column="1"><widget class="QSpinBox" name="spinBox_idLivreur"><property name="minimum"><number>1</number></property></widget></item>
-          <item row="6" column="2"><widget class="QCheckBox" name="checkBox_idLivreur_null"><property name="text"><string>Sans livreur</string></property></widget></item>
-
-          <item row="7" column="0">
+          <item>
            <widget class="QPushButton" name="pushButton_ajouterCommande">
-            <property name="text"><string>Ajouter</string></property>
+            <property name="text">
+             <string>Ajouter</string>
+            </property>
            </widget>
           </item>
-          <item row="7" column="1">
-           <widget class="QPushButton" name="pushButton_supprimerCommande">
-            <property name="text"><string>Supprimer</string></property>
-           </widget>
-          </item>
-          <item row="7" column="2">
+          <item>
            <widget class="QPushButton" name="pushButton_modifierCommande">
-            <property name="text"><string>Modifier</string></property>
+            <property name="text">
+             <string>Modifier</string>
+            </property>
            </widget>
           </item>
-
+          <item>
+           <widget class="QPushButton" name="pushButton_supprimerCommande">
+            <property name="text">
+             <string>Supprimer</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_resetCommande">
+            <property name="text">
+             <string>Reset</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_exportCommandes">
+            <property name="text">
+             <string>Exporter</string>
+            </property>
+           </widget>
+          </item>
          </layout>
         </item>
         <item>
-         <widget class="QTableView" name="tableViewCommandes"/>
+         <widget class="QTableView" name="tableViewCommandes">
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SingleSelection</enum>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="sortingEnabled">
+           <bool>true</bool>
+          </property>
+         </widget>
         </item>
        </layout>
       </widget>
-
+      <widget class="QWidget" name="tabClients">
+       <attribute name="title">
+        <string>Clients</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="vboxClients">
+        <item>
+         <widget class="QGroupBox" name="groupClientForm">
+          <property name="title">
+           <string>Formulaire Client</string>
+          </property>
+          <layout class="QFormLayout" name="formClient">
+           <item row="0" column="0">
+            <widget class="QLabel" name="labelNomClient">
+             <property name="text">
+              <string>Nom:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="lineEdit_nomClient"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="labelTelClient">
+             <property name="text">
+              <string>Telephone:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="lineEdit_telClient"/>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="labelEmailClient">
+             <property name="text">
+              <string>Email:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLineEdit" name="lineEdit_emailClient"/>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="labelAdresseClient">
+             <property name="text">
+              <string>Adresse:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLineEdit" name="lineEdit_adresseClient"/>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="hboxClientsToolbar">
+          <item>
+           <widget class="QLineEdit" name="lineEdit_searchClients">
+            <property name="placeholderText">
+             <string>Rechercher un client</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_ajouterClient">
+            <property name="text">
+             <string>Ajouter</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_modifierClient">
+            <property name="text">
+             <string>Modifier</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_supprimerClient">
+            <property name="text">
+             <string>Supprimer</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_resetClient">
+            <property name="text">
+             <string>Reset</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton_exportClients">
+            <property name="text">
+             <string>Exporter</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableView" name="tableViewClients">
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SingleSelection</enum>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="sortingEnabled">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
      </widget>
     </item>
    </layout>
   </widget>
-  <widget class="QStatusBar" name="statusbar"/>
+  <widget class="QStatusBar" name="statusBar"/>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1200</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFichier">
+    <property name="title">
+     <string>Fichier</string>
+    </property>
+    <addaction name="actionQuitter"/>
+   </widget>
+   <addaction name="menuFichier"/>
+  </widget>
+  <action name="actionQuitter">
+   <property name="text">
+    <string>Quitter</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Q</string>
+   </property>
+  </action>
  </widget>
  <resources/>
  <connections/>

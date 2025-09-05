@@ -48,6 +48,13 @@ QSqlQueryModel* Livreur::afficher() {
 }
 
 bool Livreur::supprimer(int id) {
+    // Garde-fou : ref. dans COMMANDES → refuser proprement
+    QSqlQuery chk(Database::instance().db());
+    chk.prepare("SELECT COUNT(*) FROM COMMANDES WHERE idLivreur=:id AND ROWNUM=1");
+    chk.bindValue(":id", id);
+    if (chk.exec() && chk.next() && chk.value(0).toInt() > 0) {
+        return false;
+    }
     QSqlQuery q(Database::instance().db());
     q.prepare("DELETE FROM LIVREURS WHERE idLivreur=:id");
     q.bindValue(":id", id);

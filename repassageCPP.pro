@@ -1,20 +1,21 @@
-QT       += core widgets sql
-TEMPLATE  = app
-TARGET    = repassageCPP
-CONFIG   += c++17
+QT += core gui widgets charts printsupport sql
+CONFIG += c++17
+TEMPLATE = app
 
 SOURCES += \
+    main.cpp \
+    mainwindow.cpp \
+    client.cpp \
     commande.cpp \
     livreur.cpp \
-    main.cpp \
-    database.cpp \
-    mainwindow.cpp
+    database.cpp
 
 HEADERS += \
-    database.h \
     mainwindow.h \
+    client.h \
     models/commande.h \
-    models/livreur.h
+    models/livreur.h \
+    database.h
 
 FORMS += \
     mainwindow.ui

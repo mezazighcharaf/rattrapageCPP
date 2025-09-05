@@ -59,7 +59,7 @@ QSqlQueryModel* Commande::afficher() {
     auto *model = new QSqlQueryModel();
     QSqlQuery q(Database::instance().db());
 
-    // Ordre des colonnes pensé pour l'UI (indices commentés)
+    // Ordre des colonnes pensé pour l'UI (indices 0..8) — utilisé par MainWindow::fillCommandeFormFromRow
     q.prepare(R"(SELECT
                     idCommande,                -- 0
                     dateCreation,              -- 1

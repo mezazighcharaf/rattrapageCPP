@@ -1,0 +1,219 @@
+/* =========================================================================
+   Palette (référence – Qt Style Sheets ne gère pas les variables CSS)
+   Bleu: #2563EB   Vert: #00A86B   Rouge: #E11D48   Gris: #374151
+   Gris2: #4B5563  Gris clair: #E5E7EB  Fond clair: #F9FAFB  Blanc: #FFFFFF
+   ========================================================================= */
+
+/* ====== Base app ====== */
+QMainWindow, QWidget {
+  background: #FFFFFF;
+  color: #374151;
+  font-family: "Inter", "Segoe UI", "Roboto", "Noto Sans Arabic";
+  font-size: 14px;
+}
+QStatusBar {
+  background: #F8FAFC;
+  color: #6B7280;
+  padding: 4px 8px;
+  border-top: 1px solid #E5E7EB;
+}
+
+/* ====== Onglets ====== */
+QTabWidget::pane {
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 6px;
+}
+QTabBar::tab {
+  padding: 8px 16px;
+  margin: 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #4B5563;
+}
+QTabBar::tab:selected {
+  color: #2563EB;
+  font-weight: 600;
+  border-bottom: 2px solid #2563EB;
+}
+QTabBar::tab:hover {
+  background: #F3F4F6;
+  border-radius: 6px;
+}
+
+/* ====== Boutons ====== */
+QPushButton {
+  background: #4B5563;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+QPushButton:hover { filter: brightness(1.05); }
+QPushButton:pressed { filter: brightness(0.95); }
+QPushButton:disabled { background: #D1D5DB; color: #9CA3AF; }
+
+/* Sémantique par objectName (garde ces fragments dans les noms des boutons) */
+QPushButton[objectName*="ajouter"]  { background: #00A86B; }
+QPushButton[objectName*="supprimer"]{ background: #E11D48; }
+QPushButton[objectName*="export"]   { background: #2563EB; }
+QPushButton[objectName*="modifier"] { background: #374151; }
+
+/* Boutons “texte/lien” (optionnel) */
+QPushButton[flat="true"] {
+  background: transparent; color: #2563EB; border: none; padding: 4px 6px;
+}
+QPushButton[flat="true"]:hover { text-decoration: underline; }
+
+/* Focus clavier visible (accessibilité) */
+QPushButton:focus, QLineEdit:focus, QComboBox:focus, QSpinBox:focus,
+QDoubleSpinBox:focus, QDateEdit:focus, QTextEdit:focus, QPlainTextEdit:focus {
+  outline: none;
+  border: 2px solid #2563EB;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+  border-radius: 6px;
+}
+
+/* ====== Champs de saisie ====== */
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateEdit, QTextEdit, QPlainTextEdit {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled,
+QDateEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled {
+  background: #F3F4F6;
+  color: #9CA3AF;
+}
+
+/* QComboBox popup */
+QComboBox QAbstractItemView {
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  selection-background-color: #DBEAFE;
+  selection-color: #1E40AF;
+  outline: none;
+}
+
+/* ====== Tableaux ====== */
+QTableView {
+  background: #FFFFFF;
+  alternate-background-color: #F9FAFB;
+  gridline-color: #E5E7EB;
+  selection-background-color: #DBEAFE;
+  selection-color: #1F2937;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+}
+QHeaderView::section {
+  background: #F3F4F6;
+  color: #374151;
+  padding: 6px 8px;
+  border: 1px solid #E5E7EB;
+}
+QHeaderView::section:pressed { background: #E5E7EB; }
+QHeaderView::section:checked { background: #E0E7FF; color: #1E40AF; }
+
+/* Table vide (si désactivée pour “empty state” dédié) */
+QTableView:disabled { background: #F9FAFB; }
+
+/* ====== Menus contextuels ====== */
+QMenu {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  padding: 6px;
+}
+QMenu::item {
+  padding: 8px 14px;
+  border-radius: 4px;
+}
+QMenu::item:selected { background: #DBEAFE; color: #1E40AF; }
+QMenu::separator { height: 1px; margin: 6px 8px; background: #E5E7EB; }
+
+/* ====== Tooltips ====== */
+QToolTip {
+  background-color: #111827;
+  color: #F9FAFB;
+  border: 1px solid #0B1220;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+/* ====== Scrollbars ====== */
+QScrollBar:vertical, QScrollBar:horizontal {
+  background: #F3F4F6;
+  border: none;
+  margin: 0px;
+}
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+  background: #D1D5DB;
+  min-height: 24px;
+  min-width: 24px;
+  border-radius: 8px;
+}
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
+  background: #9CA3AF;
+}
+QScrollBar::add-line, QScrollBar::sub-line { background: transparent; border: none; }
+
+/* ====== GroupBox ====== */
+QGroupBox {
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+QGroupBox::title {
+  subcontrol-origin: margin;
+  left: 12px;
+  padding: 2px 4px;
+  color: #2563EB;
+  font-weight: 600;
+  background: #FFFFFF;
+}
+
+/* ====== Progress & LCD ====== */
+QProgressBar {
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  text-align: center;
+  background: #F3F4F6;
+  padding: 2px;
+}
+QProgressBar::chunk {
+  background: #00A86B;
+  border-radius: 8px;
+}
+QLCDNumber {
+  color: #2563EB;
+  background: transparent;
+  border: none;
+}
+
+/* ====== Calendrier (QDateEdit popup) ====== */
+QCalendarWidget QWidget { alternate-background-color: #F9FAFB; }
+QCalendarWidget QToolButton {
+  color: #374151; background: #F3F4F6; border: none;
+  padding: 6px 10px; border-radius: 6px;
+}
+QCalendarWidget QToolButton:hover { background: #E5E7EB; }
+QCalendarWidget QAbstractItemView:enabled {
+  selection-background-color: #2563EB; selection-color: #FFFFFF;
+}
+
+/* ====== QChartView (Qt Charts) – limité via QSS ====== */
+QChartView {
+  background: transparent;
+  border: none;
+}
+
+/* ====== Labels d’“empty state” dédiés ====== */
+QLabel[objectName*="emptyState"] {
+  background: #F9FAFB;
+  border: 1px dashed #D1D5DB;
+  color: #6B7280;
+  border-radius: 10px;
+  padding: 18px 14px;
+  qproperty-alignment: AlignCenter;
+}
